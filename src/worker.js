@@ -3,9 +3,21 @@ import { fillClockTokens } from "./site/clock.mjs";
 /* Built pages are ~30 KB; anything far larger is passed through untouched. */
 const MAX_HTML_BYTES = 1024 * 1024;
 
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    /*
+      One address per page: send http:// to https:// with a permanent
+      redirect, so Google stops listing http://oxiofreeinternet.com/ as a
+      duplicate ("Alternative page with proper canonical tag").
+    */
+    if (url.protocol === "http:" && !LOCAL_HOSTS.has(url.hostname)) {
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
 
     if (url.pathname === "/site-action" && request.method === "POST") {
       return handleSiteAction(request, env);
@@ -40,6 +52,19 @@ async function serveAsset(request, env, url) {
   headers.delete("if-modified-since");
 
   const response = await env.ASSETS.fetch(new Request(request, { headers }));
+
+  /*
+    The assets layer sends /faq and /faq/index.html to /faq/ with a
+    temporary 307. Make it permanent so search engines merge the addresses.
+  */
+  if (response.status === 307) {
+    const location = response.headers.get("location");
+
+    if (location) {
+      return Response.redirect(new URL(location, url).toString(), 301);
+    }
+  }
+
   const type = response.headers.get("content-type") || "";
   const length = Number(response.headers.get("content-length") || 0);
 
