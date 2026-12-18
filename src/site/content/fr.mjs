@@ -49,6 +49,16 @@ export default ({ code, year, monthYear }) => {
     howto: {
       label: "Centre d’aide oxio : Utiliser un code de référencement ou un code promo à l’inscription",
       href: "https://aide.oxio.ca/fr/article/10a9htx/"
+    },
+    rules: { label: "oxio : Règles (frais, équipement, garantie)", href: "https://oxio.ca/fr/regles" },
+    internet: { label: "oxio : Forfaits internet résidentiels", href: "https://oxio.ca/fr/internet" },
+    equipment: { label: "Centre d’aide oxio : modems et routeurs utilisés par oxio", href: "https://aide.oxio.ca/fr/article/12o5w6a/" },
+    speed: { label: "Centre d’aide oxio : quelle vitesse internet choisir", href: "https://aide.oxio.ca/fr/article/uq0xfg/" },
+    cancel: { label: "Centre d’aide oxio : annuler ses services internet oxio", href: "https://aide.oxio.ca/fr/article/k77bvx/" },
+    suspend: { label: "Centre d’aide oxio : suspendre son service oxio", href: "https://aide.oxio.ca/fr/article/1iif3lo/" },
+    card: {
+      label: "Centre d’aide oxio : Est-ce qu’il me faut une carte de crédit pour m’abonner à oxio?",
+      href: "https://aide.oxio.ca/fr/article/oci0az/"
     }
   };
 
@@ -66,12 +76,14 @@ export default ({ code, year, monthYear }) => {
         home: "Code Oxio",
         howto: "Mode d’emploi",
         program: "Programme",
+        fees: "Forfaits et frais",
         faq: "FAQ"
       },
       footerNav: {
         home: "Code promo Oxio",
         howto: "Comment utiliser le code",
         program: "Programme de référencement Oxio",
+        fees: "Forfaits et frais Oxio",
         faq: "FAQ du code de référence"
       },
       langLabel: "Langue",
@@ -201,7 +213,8 @@ export default ({ code, year, monthYear }) => {
           },
           {
             title: "Peut-on avoir internet gratuitement avec Oxio?",
-            text: "Votre premier mois peut être gratuit avec un code de référence. C’est un mois gratuit, et non internet gratuit en permanence : les frais habituels du forfait s’appliquent ensuite."
+            text: "Votre premier mois peut être gratuit avec un code de référence. C’est un mois gratuit, et non internet gratuit en permanence : les frais habituels du forfait s’appliquent ensuite.",
+            link: { page: "fees", label: "Voir les frais d’oxio et ce qui est inclus" }
           }
         ],
 
@@ -329,6 +342,74 @@ export default ({ code, year, monthYear }) => {
         },
 
         sources: [sources.referral, sources.worth, sources.howto]
+      },
+
+      fees: {
+        title: `Forfaits et frais Oxio ${year} : équipement, contrat, coûts`,
+        description: "Ce qu’oxio facture en plus du forfait : modem prêté gratuitement, aucun contrat, changement de vitesse gratuit, téléchargement illimité, garantie de 60 jours et annulation.",
+        crumb: "Forfaits et frais",
+        h1: "Forfaits et frais Oxio : ce que vous paierez",
+        lead: "Oxio affiche les forfaits et les prix mensuels offerts à votre adresse lorsque vous commencez une commande. Tout le reste, des frais uniques à l’équipement en passant par l’annulation, figure dans les règles d’oxio. Voici l’essentiel au même endroit.",
+
+        glance: {
+          eyebrow: "En bref",
+          title: "Les coûts en plus de votre forfait",
+          cols: ["Élément", "Selon oxio"],
+          rows: [
+            ["Vérification de la carte à l’inscription", "1 $ si votre premier mois est gratuit, débité puis remboursé"],
+            ["Modem", "Prêté gratuitement"],
+            ["Routeur Wi-Fi", "Fourni : Adtran 841, eero 6 ou borne Wi-Fi oxio. Vous pouvez aussi utiliser le vôtre."],
+            ["Bornes Wi-Fi supplémentaires", "Frais de location applicables"],
+            ["Changement de vitesse", "0 $, en tout temps"],
+            ["Contrat à terme", "Aucun : vous pouvez partir en tout temps"],
+            ["Données", "Téléchargement illimité sur tous les forfaits"],
+            ["Votre premier mois", `Gratuit avec le code de référence ${c}`]
+          ],
+          note: "Les prix mensuels dépendent de votre adresse : oxio les affiche pendant la commande.",
+          extra: `Les <a href="${sources.rules.href}" target="_blank" rel="noopener">règles d’oxio</a> énumèrent aussi quelques frais qui ne s’appliquent que dans des situations précises, comme un paiement refusé (12 $), et précisent qu’oxio vous les rappellera avant de les facturer.`
+        },
+
+        speed: {
+          eyebrow: "Choisir un forfait",
+          title: "Quelle vitesse vous faut-il?",
+          text: "Le centre d’aide d’oxio suggère une vitesse de téléchargement selon le nombre d’appareils connectés à la maison. Vous pouvez changer de vitesse plus tard sans frais.",
+          cols: ["Vitesse de téléchargement", "Appareils", "Idéal pour"],
+          rows: [
+            ["15 à 30 Mbps", "3 à 4", "Une personne : streaming et courriels"],
+            ["50 à 75 Mbps", "5 à 9", "Vidéo HD sur un ou deux appareils"],
+            ["100 à 200 Mbps", "10 à 13", "Appels vidéo, streaming 4K, jeux en ligne"],
+            ["300 à 500 Mbps", "14 à 19", "Maisons intelligentes, jeux compétitifs"],
+            [`750 à 1${NBSP}000 Mbps`, "20 à 25", "Vidéo 8K, gros téléchargements"]
+          ]
+        },
+
+        equipment: {
+          title: "Équipement et installation",
+          items: [
+            "<strong>Modem :</strong> oxio vous le prête gratuitement, et le service ne fonctionne qu’avec un modem fourni par oxio.",
+            "<strong>Routeur :</strong> chaque client reçoit un Adtran 841, un eero 6 ou une borne Wi-Fi oxio. Vous pouvez aussi utiliser votre propre routeur.",
+            "<strong>Câble coaxial :</strong> non inclus. Prévoyez un câble RG6 de 6 pi ou moins avant l’installation.",
+            "<strong>Livraison :</strong> l’équipement est expédié par Purolator, généralement en 3 à 5 jours ouvrables."
+          ]
+        },
+
+        leaving: {
+          title: "Contrat, garantie et annulation",
+          items: [
+            "<strong>Aucun contrat à terme.</strong> Vous pouvez partir en tout temps.",
+            "<strong>Garantie de satisfaction de 60 jours.</strong> Si vous n’êtes pas satisfait pendant vos 60 premiers jours, oxio vérifie si vous êtes admissible au remboursement de ce que vous avez payé. L’équipement doit être retourné.",
+            "<strong>Annulation :</strong> choisissez une date d’annulation de 2 à 30 jours ouvrables à l’avance. Oxio paie l’expédition du retour, et l’équipement doit arriver à son entrepôt dans les 21 jours, sinon il est facturé.",
+            "<strong>Jours non utilisés :</strong> remboursés une fois tout l’équipement reçu, habituellement en 15 à 30 jours ouvrables.",
+            "<strong>Interruption saisonnière :</strong> suspendez le service jusqu’à 6 mois en gardant votre équipement. Des frais s’appliquent selon le réseau de votre secteur."
+          ]
+        },
+
+        hikes: {
+          title: "Oxio augmente-t-il ses prix?",
+          text: `Oxio annonce que ses forfaits internet résidentiels n’ont pas de hausses de prix. Vérifiez la formulation actuelle sur <a href="${sources.internet.href}" target="_blank" rel="noopener">la page internet d’oxio</a> avant de commander.`
+        },
+
+        sources: [sources.rules, sources.card, sources.equipment, sources.speed, sources.cancel, sources.suspend, sources.internet]
       },
 
       faq: {

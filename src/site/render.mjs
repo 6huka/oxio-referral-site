@@ -22,11 +22,15 @@ export const ROUTES = {
     en: "/oxio-referral-program/",
     fr: "/fr/programme-de-referencement-oxio/"
   },
+  fees: {
+    en: "/oxio-plans-and-fees/",
+    fr: "/fr/forfaits-et-frais-oxio/"
+  },
   faq: { en: "/faq/", fr: "/fr/faq/" }
 };
 
 const LANGS = ["en", "fr"];
-const PAGES = ["home", "howto", "program", "faq"];
+const PAGES = ["home", "howto", "program", "fees", "faq"];
 const DEFAULT_LANG = "en";
 const ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
@@ -202,6 +206,26 @@ function sourcesBlock(p, sources) {
           <ul class="sources-list" role="list">
             ${items}
           </ul>
+        </div>`;
+}
+
+function dataTable(cols, rows, { highlightLast = false } = {}) {
+  const head = cols.map((col) => `<th scope="col">${col}</th>`).join("");
+  const body = rows
+    .map((row, index) => {
+      const highlight = highlightLast && index === rows.length - 1 ? ' class="is-highlight"' : "";
+      const cells = row.slice(1).map((cell) => `<td>${cell}</td>`).join("");
+      return `<tr${highlight}><th scope="row">${row[0]}</th>${cells}</tr>`;
+    })
+    .join("\n            ");
+
+  return `<div class="table-wrap reveal">
+          <table class="data-table">
+            <thead><tr>${head}</tr></thead>
+            <tbody>
+            ${body}
+            </tbody>
+          </table>
         </div>`;
 }
 
@@ -786,6 +810,65 @@ ${offerBand(p, "program-band", page.cta)}
   });
 }
 
+function feesPage(p) {
+  const page = p.t.pages.fees;
+  const bullets = (items) => items.map((item) => `<li>${item}</li>`).join("\n            ");
+
+  const main = `${pageHero(p, page)}
+
+  <section class="section section-tight" aria-labelledby="glance-title">
+    <div class="container narrow">
+      ${sectionHead(page.glance, "glance-title", "section-head section-head-left")}
+        ${dataTable(page.glance.cols, page.glance.rows, { highlightLast: true })}
+      <p class="table-note">${ICONS.info}<span>${page.glance.note}</span></p>
+      <p class="table-note table-note-plain">${page.glance.extra}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="speed-title">
+    <div class="container narrow">
+      <div class="section-head section-head-left">
+        <p class="eyebrow">${page.speed.eyebrow}</p>
+        <h2 id="speed-title">${page.speed.title}</h2>
+        <p class="lead section-lead">${page.speed.text}</p>
+      </div>
+        ${dataTable(page.speed.cols, page.speed.rows)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow prose">
+      <h2>${page.equipment.title}</h2>
+      <ul class="bullets">
+            ${bullets(page.equipment.items)}
+      </ul>
+
+      <h2>${page.leaving.title}</h2>
+      <ul class="bullets">
+            ${bullets(page.leaving.items)}
+      </ul>
+
+      <h2>${page.hikes.title}</h2>
+      <p>${page.hikes.text}</p>
+    </div>
+  </section>
+${offerBand(p, "fees-band")}
+
+  <section class="section section-tight">
+    <div class="container narrow">
+        ${sourcesBlock(p, page.sources)}
+    </div>
+  </section>
+`;
+
+  return document_(p, {
+    title: page.title,
+    description: page.description,
+    schema: baseSchema(p, page),
+    main
+  });
+}
+
 function faqPage(p) {
   const page = p.t.pages.faq;
 
@@ -890,7 +973,7 @@ ${urls.join("\n")}
 |--------------------------------------------------------------------------
 */
 
-const RENDERERS = { home: homePage, howto: howtoPage, program: programPage, faq: faqPage };
+const RENDERERS = { home: homePage, howto: howtoPage, program: programPage, fees: feesPage, faq: faqPage };
 
 const fileFor = (route) => `${route.replace(/^\//, "")}index.html`;
 

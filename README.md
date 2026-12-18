@@ -9,7 +9,7 @@ English and French pages, served by a Cloudflare Worker with static assets.
 ## How the site is built
 
 The HTML pages are generated from one set of templates, so the header,
-footer, code card and facts stay identical across all 8 pages.
+footer, code card and facts stay identical across all 10 pages.
 
 ```
 src/site/config.mjs         Referral code, link, domain, site name
@@ -41,7 +41,11 @@ Pages:
 | `/` | `/fr/` |
 | `/how-to-use-oxio-referral-code/` | `/fr/comment-utiliser-le-code-oxio/` |
 | `/oxio-referral-program/` | `/fr/programme-de-referencement-oxio/` |
+| `/oxio-plans-and-fees/` | `/fr/forfaits-et-frais-oxio/` |
 | `/faq/` | `/fr/faq/` |
+
+The Worker sends `http://` to `https://` and `/page` or `/page/index.html` to
+`/page/`, all with permanent (301) redirects, so each page has one address.
 
 ## Making a change
 
@@ -94,7 +98,7 @@ and rebuild.
 
 In Google Search Console:
 
-1. Indexing → Sitemaps: resubmit `sitemap.xml` (it now lists all 8 pages
+1. Indexing → Sitemaps: resubmit `sitemap.xml` (it now lists all 10 pages
    with their English/French alternates).
 2. URL Inspection → Request indexing for the new pages, especially
    `/fr/`, `/fr/programme-de-referencement-oxio/` and

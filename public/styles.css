@@ -775,7 +775,7 @@ main:focus {
   display: none;
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 1280px) {
   .header-cta {
     display: inline-flex;
   }
@@ -1984,6 +1984,90 @@ main:focus {
   color: var(--mint);
 }
 
+/* Data tables (plans and fees) */
+
+.section-lead {
+  margin-top: 16px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.data-table th,
+.data-table td {
+  padding: 16px 22px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table thead th {
+  border-top: 0;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.data-table tbody th {
+  width: 36%;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.data-table td {
+  color: var(--text-2);
+}
+
+.data-table tr.is-highlight {
+  background: var(--brand-soft);
+}
+
+.data-table tr.is-highlight th,
+.data-table tr.is-highlight td,
+.data-table tr.is-highlight strong {
+  color: var(--brand-text);
+}
+
+.table-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.table-note .icon {
+  margin-top: 2px;
+}
+
+.table-note-plain {
+  display: block;
+  margin-top: 8px;
+  padding-left: 30px;
+}
+
+.table-note a {
+  color: var(--text-2);
+  text-underline-offset: 3px;
+}
+
 /* 404 */
 
 .not-found {
@@ -2296,7 +2380,7 @@ main:focus {
 |--------------------------------------------------------------------------
 */
 
-@media (max-width: 1040px) {
+@media (max-width: 1100px) {
   .header-inner {
     flex-wrap: wrap;
     gap: 6px 16px;
@@ -2449,6 +2533,15 @@ main:focus {
 
   .sources {
     padding: 18px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 13px 14px;
+  }
+
+  .data-table {
+    font-size: 0.92rem;
   }
 }
 

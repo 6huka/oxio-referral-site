@@ -26,6 +26,28 @@ export default ({ code, year, monthYear }) => {
     howto: {
       label: "oxio help center: How do I use a referral or promo code when signing up?",
       href: "https://aide.oxio.ca/en/article/how-can-i-add-a-referral-code-when-signing-up-12vtdh3/"
+    },
+    rules: { label: "oxio: Ground rules (fees, equipment, guarantee)", href: "https://oxio.ca/en/ground-rules" },
+    internet: { label: "oxio: Home internet plans", href: "https://oxio.ca/en/internet" },
+    equipment: {
+      label: "oxio help center: What modems and routers does oxio use?",
+      href: "https://aide.oxio.ca/en/article/what-modems-and-routers-does-oxio-use-1sahvt1/"
+    },
+    speed: {
+      label: "oxio help center: What internet speed do I need?",
+      href: "https://aide.oxio.ca/en/article/what-internet-speed-do-i-need-s8omiz/"
+    },
+    cancel: {
+      label: "oxio help center: How do I cancel my oxio internet services?",
+      href: "https://aide.oxio.ca/en/article/how-do-i-cancel-my-oxio-internet-services-x287f/"
+    },
+    suspend: {
+      label: "oxio help center: Can I suspend my oxio service?",
+      href: "https://aide.oxio.ca/en/article/can-i-suspend-my-oxio-service-1hw50rh/"
+    },
+    card: {
+      label: "oxio help center: Do I need a credit card to sign up for oxio?",
+      href: "https://aide.oxio.ca/en/article/do-i-need-a-credit-card-to-sign-up-for-oxio-y58eso/"
     }
   };
 
@@ -43,12 +65,14 @@ export default ({ code, year, monthYear }) => {
         home: "Oxio code",
         howto: "How to use",
         program: "Referral program",
+        fees: "Plans & fees",
         faq: "FAQ"
       },
       footerNav: {
         home: "Oxio promo code",
         howto: "How to use the code",
         program: "Oxio referral program",
+        fees: "Oxio plans and fees",
         faq: "Referral code FAQ"
       },
       langLabel: "Language",
@@ -178,7 +202,8 @@ export default ({ code, year, monthYear }) => {
           },
           {
             title: "Can you get free internet with Oxio?",
-            text: "Your first month can be free with a referral code. That’s one free month, not permanently free internet: regular plan charges apply afterward."
+            text: "Your first month can be free with a referral code. That’s one free month, not permanently free internet: regular plan charges apply afterward.",
+            link: { page: "fees", label: "See oxio’s fees and what’s included" }
           }
         ],
 
@@ -306,6 +331,74 @@ export default ({ code, year, monthYear }) => {
         },
 
         sources: [sources.referral, sources.worth, sources.howto]
+      },
+
+      fees: {
+        title: `Oxio Plans & Fees ${year}: Equipment, Contract, Costs`,
+        description: "What oxio charges besides your monthly plan: a free modem loan, no contract, free speed changes, unlimited data, a 60-day guarantee and how cancelling works.",
+        crumb: "Plans & fees",
+        h1: "Oxio plans and fees: what you’ll pay",
+        lead: "Oxio shows the plans and monthly prices available at your address when you start an order. Everything else, from one-time fees to equipment and cancelling, is set out in oxio’s own rules. Here it is in one place.",
+
+        glance: {
+          eyebrow: "At a glance",
+          title: "Costs besides your monthly plan",
+          cols: ["Item", "What oxio says"],
+          rows: [
+            ["Card check at signup", "$1 if your first month is free, refunded right away"],
+            ["Modem", "Lent to you free of charge"],
+            ["Wi-Fi router", "Provided: an Adtran 841, eero 6 or oxio Wi-Fi Pod. You can also use your own."],
+            ["Extra Wi-Fi pods", "Rental fees apply"],
+            ["Changing your speed", "$0, any time"],
+            ["Term contract", "None: you can leave any time"],
+            ["Data", "Unlimited downloads on all plans"],
+            ["Your first month", `Free with referral code ${c}`]
+          ],
+          note: "Monthly plan prices depend on your address, so oxio shows them during your order.",
+          extra: `Oxio’s <a href="${sources.rules.href}" target="_blank" rel="noopener">ground rules</a> also list a few fees that only apply in specific situations, such as a returned payment ($12), and say oxio will remind you before charging any of them.`
+        },
+
+        speed: {
+          eyebrow: "Choosing a plan",
+          title: "Which speed do you need?",
+          text: "Oxio’s help center suggests a download speed based on how many devices are connected at home. You can change speed later at no charge.",
+          cols: ["Download speed", "Devices", "Good for"],
+          rows: [
+            ["15–30 Mbps", "3–4", "One person streaming and checking email"],
+            ["50–75 Mbps", "5–9", "HD video on a device or two"],
+            ["100–200 Mbps", "10–13", "Video calls, 4K streaming, online gaming"],
+            ["300–500 Mbps", "14–19", "Smart homes, competitive gaming"],
+            ["750–1,000 Mbps", "20–25", "8K video, large downloads"]
+          ]
+        },
+
+        equipment: {
+          title: "Equipment and setup",
+          items: [
+            "<strong>Modem:</strong> oxio lends it to you free of charge, and the service only works with a modem oxio provides.",
+            "<strong>Router:</strong> every customer gets an Adtran 841, eero 6 or oxio Wi-Fi Pod. You can use your own router instead.",
+            "<strong>Coaxial cable:</strong> not included. Have an RG6 cable, 6 ft or shorter, ready before setup.",
+            "<strong>Delivery:</strong> equipment ships by Purolator, typically in 3–5 business days."
+          ]
+        },
+
+        leaving: {
+          title: "Contract, guarantee and cancelling",
+          items: [
+            "<strong>No term contract.</strong> You can leave any time.",
+            "<strong>60-day satisfaction guarantee.</strong> If you’re not satisfied in your first 60 days, oxio checks whether you’re eligible for a refund of what you’ve paid. Equipment must be returned.",
+            "<strong>Cancelling:</strong> pick a cancellation date 2–30 business days ahead. Oxio covers return shipping, and equipment must reach its warehouse within 21 days or it’s charged.",
+            "<strong>Unused days:</strong> refunded once all equipment is received, usually within 15–30 business days.",
+            "<strong>Seasonal suspension:</strong> pause service for up to 6 months and keep your equipment. A fee applies, depending on the network in your area."
+          ]
+        },
+
+        hikes: {
+          title: "Does oxio raise prices?",
+          text: `Oxio advertises its home internet plans with “no price hikes”. Check the current wording on <a href="${sources.internet.href}" target="_blank" rel="noopener">oxio’s internet page</a> before you order.`
+        },
+
+        sources: [sources.rules, sources.card, sources.equipment, sources.speed, sources.cancel, sources.suspend, sources.internet]
       },
 
       faq: {
