@@ -88,7 +88,7 @@ export default ({ code, year, monthYear }) => {
       copy: "Copy",
       copyAria: `Copy referral code ${code}`,
       cta: "Get 1 month free",
-      couponNote: "Opens oxio’s order page with the code included, and copies it for you too.",
+      couponNote: "Opens oxio’s order page through my referral link, and copies the code for you too.",
       copyCode: "Copy code",
       perks: ["1 month free", "Any plan"],
       howLink: "How it works",
@@ -232,7 +232,7 @@ export default ({ code, year, monthYear }) => {
           {
             badge: "Easiest",
             title: "Use the referral link",
-            text: "The referral code is already included in the link.",
+            text: `The referral link carries code ${c}.`,
             steps: [
               "Tap the referral button below.",
               "Enter your address and choose an available plan.",
@@ -264,7 +264,7 @@ export default ({ code, year, monthYear }) => {
           title: "Code not applying?",
           items: [
             `Type it exactly: ${c}, in capital letters with no spaces.`,
-            "Use the referral link instead. It includes the code automatically.",
+            "Try the referral link: the code is part of it. Then check that the code shows in the order summary.",
             `Only one code works per order. Entering ${c} replaces any other code already applied.`,
             "Still stuck? Contact oxio support before completing your order."
           ]
@@ -306,7 +306,7 @@ export default ({ code, year, monthYear }) => {
             title: "1 free month credit",
             points: [
               "Credited once you’ve been an active oxio customer for 2 consecutive months.",
-              "No limit on how many people a customer can refer."
+              "Customers can refer as many people as they want."
             ]
           }
         ],
@@ -322,7 +322,7 @@ export default ({ code, year, monthYear }) => {
 
         findCode: {
           title: "How do I find my own oxio referral code?",
-          text: "Once you’re an oxio customer, log in to your client portal. Your personal referral code is there, ready to share."
+          text: "Once you’re an oxio customer, log in to your client portal and open the Referral tab. Your personal referral code is there, ready to share."
         },
 
         cta: {
@@ -335,10 +335,10 @@ export default ({ code, year, monthYear }) => {
 
       fees: {
         title: `Oxio Plans & Fees ${year}: Equipment, Contract, Costs`,
-        description: "What oxio charges besides your monthly plan: a free modem loan, no contract, free speed changes, unlimited data, a 60-day guarantee and how cancelling works.",
+        description: "What oxio charges besides your monthly plan: a free modem loan, no term contract, free speed changes, unlimited downloads, a 60-day guarantee and how cancelling works.",
         crumb: "Plans & fees",
         h1: "Oxio plans and fees: what you’ll pay",
-        lead: "Oxio shows the plans and monthly prices available at your address when you start an order. Everything else, from one-time fees to equipment and cancelling, is set out in oxio’s own rules. Here it is in one place.",
+        lead: "Oxio.ca doesn’t list monthly prices: you see the plans and prices when you start an order. Everything else, from fees to equipment and cancelling, is set out in oxio’s own rules and help center. Here it is in one place.",
 
         glance: {
           eyebrow: "At a glance",
@@ -347,21 +347,21 @@ export default ({ code, year, monthYear }) => {
           rows: [
             ["Card check at signup", "$1 if your first month is free, refunded right away"],
             ["Modem", "Lent to you free of charge"],
-            ["Wi-Fi router", "Provided: an Adtran 841, eero 6 or oxio Wi-Fi Pod. You can also use your own."],
+            ["Wi-Fi router", "Provided by oxio. You can also use your own."],
             ["Extra Wi-Fi pods", "Rental fees apply"],
             ["Changing your speed", "$0, any time"],
-            ["Term contract", "None: you can leave any time"],
-            ["Data", "Unlimited downloads on all plans"],
+            ["Term contract", "None. To leave, you cancel with oxio (2–30 business days’ notice online)"],
+            ["Data", "Unlimited downloads on all plans (oxio notes terms apply)"],
             ["Your first month", `Free with referral code ${c}`]
           ],
-          note: "Monthly plan prices depend on your address, so oxio shows them during your order.",
-          extra: `Oxio’s <a href="${sources.rules.href}" target="_blank" rel="noopener">ground rules</a> also list a few fees that only apply in specific situations, such as a returned payment ($12), and say oxio will remind you before charging any of them.`
+          note: "Oxio.ca doesn’t list monthly prices; you see them when you start an order.",
+          extra: `Oxio’s <a href="${sources.rules.href}" target="_blank" rel="noopener">ground rules</a> also list a few fees that only apply in specific situations, such as a returned payment ($12, plus taxes). For fees charged by its partners, oxio says it will remind you before charging them.`
         },
 
         speed: {
           eyebrow: "Choosing a plan",
           title: "Which speed do you need?",
-          text: "Oxio’s help center suggests a download speed based on how many devices are connected at home. You can change speed later at no charge.",
+          text: "Oxio’s help center gives these general estimates of the download speed you need, based on how many devices are connected at home. You can change speed later at no charge, though a previous plan or price may no longer be available.",
           cols: ["Download speed", "Devices", "Good for"],
           rows: [
             ["15–30 Mbps", "3–4", "One person streaming and checking email"],
@@ -376,8 +376,8 @@ export default ({ code, year, monthYear }) => {
           title: "Equipment and setup",
           items: [
             "<strong>Modem:</strong> oxio lends it to you free of charge, and the service only works with a modem oxio provides.",
-            "<strong>Router:</strong> every customer gets an Adtran 841, eero 6 or oxio Wi-Fi Pod. You can use your own router instead.",
-            "<strong>Coaxial cable:</strong> not included. Have an RG6 cable, 6 ft or shorter, ready before setup.",
+            "<strong>Router:</strong> oxio provides a Wi-Fi router, and you’re free to use your own instead.",
+            "<strong>Coaxial cable:</strong> not included. Oxio recommends an RG6 cable, 6 ft or shorter, to prevent signal loss.",
             "<strong>Delivery:</strong> equipment ships by Purolator, typically in 3–5 business days."
           ]
         },
@@ -385,17 +385,17 @@ export default ({ code, year, monthYear }) => {
         leaving: {
           title: "Contract, guarantee and cancelling",
           items: [
-            "<strong>No term contract.</strong> You can leave any time.",
-            "<strong>60-day satisfaction guarantee.</strong> If you’re not satisfied in your first 60 days, oxio checks whether you’re eligible for a refund of what you’ve paid. Equipment must be returned.",
-            "<strong>Cancelling:</strong> pick a cancellation date 2–30 business days ahead. Oxio covers return shipping, and equipment must reach its warehouse within 21 days or it’s charged.",
-            "<strong>Unused days:</strong> refunded once all equipment is received, usually within 15–30 business days.",
+            "<strong>No term contract.</strong> You can cancel whenever you like. Unplugging or returning the equipment doesn’t cancel the service: you need to cancel with oxio.",
+            "<strong>60-day satisfaction guarantee.</strong> If you’re not satisfied in your first 60 days, oxio checks whether you’re eligible for a refund of what you’ve paid. Equipment must be returned. Conditions apply.",
+            "<strong>Cancelling:</strong> online, you pick a cancellation date 2–30 business days ahead. Oxio covers return shipping, and equipment must reach its warehouse within 21 days or it’s charged.",
+            "<strong>Unused days:</strong> refunded once all equipment is received, within 15–30 business days.",
             "<strong>Seasonal suspension:</strong> pause service for up to 6 months and keep your equipment. A fee applies, depending on the network in your area."
           ]
         },
 
         hikes: {
           title: "Does oxio raise prices?",
-          text: `Oxio advertises its home internet plans with “no price hikes”. Check the current wording on <a href="${sources.internet.href}" target="_blank" rel="noopener">oxio’s internet page</a> before you order.`
+          text: `Oxio advertises its home internet plans with “no price hikes”. Its help center adds that prices for new customers sometimes change, and that cancelling means giving up your fixed price. Check the current wording on <a href="${sources.internet.href}" target="_blank" rel="noopener">oxio’s internet page</a> before you order.`
         },
 
         sources: [sources.rules, sources.card, sources.equipment, sources.speed, sources.cancel, sources.suspend, sources.internet]
@@ -422,7 +422,7 @@ export default ({ code, year, monthYear }) => {
       },
       {
         q: "Where do I enter the Oxio referral code?",
-        a: `At checkout, after entering your address. Find the referral/promo code box in the order summary (at the top of the screen on mobile, on the right on desktop), enter ${c} and click Apply. With the referral link, the code is already included.`
+        a: `At checkout, after entering your address. Find the referral/promo code box in the order summary (at the top of the screen on mobile, on the right on desktop), enter ${c} and click Apply. If you use the referral link, check that the code shows in the order summary before you pay.`
       },
       {
         q: `Is there an Oxio promo code for ${year}?`,
@@ -434,11 +434,11 @@ export default ({ code, year, monthYear }) => {
       },
       {
         q: "Can existing Oxio customers use the code?",
-        a: "Codes are applied at checkout when you place an order, so they’re meant for new signups. If you already have an oxio account, check with oxio support."
+        a: "Oxio’s help center describes entering a code when you sign up, at checkout. If you already have an oxio account, ask oxio support."
       },
       {
         q: "The code isn’t working. What should I do?",
-        a: `Make sure it’s entered exactly as ${c} (capital letters, no spaces), or use the referral link, which includes the code automatically. If it still won’t apply, contact oxio support before completing your order.`
+        a: `Make sure it’s entered exactly as ${c} (capital letters, no spaces), or try the referral link. If it still won’t apply, contact oxio support before completing your order.`
       },
       {
         q: "Is this an official Oxio website?",

@@ -50,10 +50,11 @@ const escapeHtml = (value) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+/* Collapses ordinary whitespace only, so French non-breaking spaces survive. */
 const stripTags = (html) =>
   String(html)
     .replace(/<[^>]+>/g, "")
-    .replace(/\s+/g, " ")
+    .replace(/[ \t\r\n\f]+/g, " ")
     .trim();
 
 /* Content strings are trusted HTML; attributes get plain, escaped text. */
