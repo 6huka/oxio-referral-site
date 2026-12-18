@@ -1,18 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://oxiofreeinternet.com/</loc>
-    <lastmod>2026-09-08</lastmod>
-    <priority>1.0</priority>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oxiofreeinternet.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oxiofreeinternet.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oxiofreeinternet.com/"/>
+  </url>
+  <url>
+    <loc>https://oxiofreeinternet.com/fr/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oxiofreeinternet.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oxiofreeinternet.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oxiofreeinternet.com/"/>
   </url>
   <url>
     <loc>https://oxiofreeinternet.com/how-to-use-oxio-referral-code/</loc>
-    <lastmod>2026-09-08</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oxiofreeinternet.com/how-to-use-oxio-referral-code/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oxiofreeinternet.com/fr/comment-utiliser-le-code-oxio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oxiofreeinternet.com/how-to-use-oxio-referral-code/"/>
+  </url>
+  <url>
+    <loc>https://oxiofreeinternet.com/fr/comment-utiliser-le-code-oxio/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oxiofreeinternet.com/how-to-use-oxio-referral-code/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oxiofreeinternet.com/fr/comment-utiliser-le-code-oxio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oxiofreeinternet.com/how-to-use-oxio-referral-code/"/>
+  </url>
+  <url>
+    <loc>https://oxiofreeinternet.com/oxio-referral-program/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oxiofreeinternet.com/oxio-referral-program/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oxiofreeinternet.com/fr/programme-de-referencement-oxio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oxiofreeinternet.com/oxio-referral-program/"/>
+  </url>
+  <url>
+    <loc>https://oxiofreeinternet.com/fr/programme-de-referencement-oxio/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oxiofreeinternet.com/oxio-referral-program/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oxiofreeinternet.com/fr/programme-de-referencement-oxio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oxiofreeinternet.com/oxio-referral-program/"/>
   </url>
   <url>
     <loc>https://oxiofreeinternet.com/faq/</loc>
-    <lastmod>2026-09-08</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oxiofreeinternet.com/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oxiofreeinternet.com/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oxiofreeinternet.com/faq/"/>
+  </url>
+  <url>
+    <loc>https://oxiofreeinternet.com/fr/faq/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oxiofreeinternet.com/faq/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oxiofreeinternet.com/fr/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oxiofreeinternet.com/faq/"/>
   </url>
 </urlset>
